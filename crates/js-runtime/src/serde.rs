@@ -465,7 +465,11 @@ impl Serialize for JsValue<'_> {
                         )
                     }
                 } else if let Some(s) = v.as_string() {
-                    let s = s.clone().to_cstring().map_err(serde::ser::Error::custom)?;
+                    let s = s
+                        .clone()
+                        .to_cstring()
+                        .and_then(rquickjs::CString::validate)
+                        .map_err(serde::ser::Error::custom)?;
                     serializer.serialize_str(s.as_str())
                 } else if v.is_object() && !v.is_array() {
                     // Check if it's an ArrayBuffer or typed array
@@ -977,8 +981,22 @@ pub fn yaml_to_js<'js>(ctx: &Ctx<'js>, yaml: &str) -> Result<Value<'js>, String>
 }
 
 #[cfg(test)]
-mod typed_array_tests {
+mod tests {
     use super::*;
+
+    #[test]
+    fn cbor_text_requires_utf8() {
+        let runtime = rquickjs::Runtime::new().unwrap();
+        let context = rquickjs::Context::full(&runtime).unwrap();
+        context.with(|ctx| {
+            let value = ctx.eval(r#""a\u0000\u{1f600}""#).unwrap();
+            let encoded = js_to_cbor(value).unwrap();
+            assert_eq!(minicbor::Decoder::new(&encoded).str().unwrap(), "a\0😀");
+
+            let lone_surrogate = ctx.eval(r#""\ud800""#).unwrap();
+            assert!(js_to_cbor(lone_surrogate).is_err());
+        });
+    }
 
     #[test]
     fn float32_uses_rfc_8746_little_endian_tag() {
