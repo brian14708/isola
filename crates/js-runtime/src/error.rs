@@ -21,10 +21,13 @@ pub type Result<T> = core::result::Result<T, Error>;
 
 impl Error {
     pub fn from_js_catch(ctx: &rquickjs::Ctx<'_>) -> Self {
-        let caught = ctx.catch();
-        caught.as_exception().map_or_else(
+        Self::from_js_value(&ctx.catch())
+    }
+
+    pub fn from_js_value(value: &rquickjs::Value<'_>) -> Self {
+        value.as_exception().map_or_else(
             || Self::Js {
-                cause: format!("{caught:?}"),
+                cause: format!("{value:?}"),
                 stack: None,
             },
             |exc| Self::Js {

@@ -253,11 +253,12 @@ impl Scope {
     }
 
     fn checkpoint(&self, ctx: &Ctx<'_>) -> Result<()> {
-        while ctx.execute_pending_job() {
-            if ctx.has_exception() {
-                return Err(Error::from_js_catch(ctx));
-            }
-        }
+        ctx.drain_jobs().map_err(|error| {
+            error.into_value(ctx).map_or(
+                Error::Unexpected("failed to retrieve JavaScript job exception"),
+                |value| Error::from_js_value(&value),
+            )
+        })?;
         if ctx.has_exception() {
             return Err(Error::from_js_catch(ctx));
         }
@@ -269,11 +270,8 @@ impl Scope {
     }
 
     fn discard_jobs(&self, ctx: &Ctx<'_>) {
-        while ctx.execute_pending_job() {
-            if ctx.has_exception() {
-                let _ = ctx.catch();
-            }
-        }
+        // A failing job stops the drain, so resume it until the queue is empty.
+        while ctx.drain_jobs().is_err() {}
         if ctx.has_exception() {
             let _ = ctx.catch();
         }
@@ -299,7 +297,7 @@ impl Scope {
 
     /// Drive a Promise to completion using the runtime async handle loop.
     ///
-    /// 1. Execute microtasks (`execute_pending_job`)
+    /// 1. Drain pending microtasks
     /// 2. If promise unresolved and pending runtime ops exist, resolve ready
     ///    handles
     /// 3. Call JS `_isola_async._resolve(readyHandles)` to resolve
@@ -582,5 +580,32 @@ impl Scope {
             || val.is_string()
             || val.is_array()
             || val.is_object()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn checkpoint_reports_a_failed_job_and_cleanup_drains_remaining_jobs() {
+        let scope = Scope::new();
+        scope.context().with(|ctx| {
+            ctx.eval::<(), _>(
+                "queueMicrotask(() => { throw new Error('first job failed'); });
+                 queueMicrotask(() => { throw new Error('second job failed'); });
+                 queueMicrotask(() => { globalThis.cleanedUp = true; });",
+            )
+            .unwrap();
+
+            let error = scope.checkpoint(&ctx).unwrap_err();
+            assert!(
+                matches!(error, Error::Js { cause, stack: Some(_) } if cause == "first job failed")
+            );
+
+            scope.discard_jobs(&ctx);
+            assert!(!ctx.has_exception());
+            assert!(ctx.globals().get::<_, bool>("cleanedUp").unwrap());
+        });
     }
 }
