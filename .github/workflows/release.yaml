@@ -22,7 +22,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
       - name: Setup Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: isola
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
@@ -51,7 +51,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
       - name: Setup Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: isola
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
