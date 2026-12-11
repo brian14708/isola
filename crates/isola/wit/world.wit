@@ -1,9 +1,14 @@
 package isola:script;
 
-world sandbox {
-    import wasi:clocks/monotonic-clock@0.3.0;
-    import wasi:http/client@0.3.0;
-    import wasi:logging/logging@0.1.0-draft;
+/// Interfaces that the sandbox binds directly. WASI imports are linked separately.
+world sandbox-host {
     import host;
     export runtime;
+}
+
+world sandbox {
+    import wasi:clocks/monotonic-clock@0.3.3;
+    import wasi:http/client@0.3.3;
+    import wasi:logging/logging@0.1.0-draft;
+    include sandbox-host;
 }

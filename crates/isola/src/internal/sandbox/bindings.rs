@@ -2,7 +2,7 @@
 pub mod host_bindings;
 
 wasmtime::component::bindgen!({
-    world: "sandbox",
+    world: "sandbox-host",
     path: "wit",
     imports: {
         default: async | trappable,
@@ -12,8 +12,6 @@ wasmtime::component::bindgen!({
     },
     ownership: Owning,
     with: {
-        "wasi:http": wasmtime_wasi_http::p3::bindings::http,
-        "wasi:logging": crate::internal::wasm::logging::bindings,
         "isola:script/host.value-iterator": host_bindings::ValueIterator,
     },
 });

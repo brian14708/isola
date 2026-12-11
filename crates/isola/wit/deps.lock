@@ -1,26 +1,26 @@
 [cli]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/cli"
-sha256 = "8c48eeecf9dcdb9cbc020ea54fb5f9b996a282fe2aa174f7c0bd4af8f1702af5"
-sha512 = "6e1f2ceefea9ec6d51ca1d61c371b4d601cb18d1d180edab669deb2e39ee26785824ec702f55b3ebc4b88a3fdb22cd7525f53ac9a278baec45d892ddc19ea968"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/cli"
+sha256 = "9974046308c752bee79169cd035da7077d41c48717c2ed982deb43e1e47101ba"
+sha512 = "98c203742c6ad02ef335e88c998fa0af56b629e8e76875288c3e49b3330403c7056f552fafe8644b24801fedecd15aa98c27d6e1a12b537730abe58d777c7c7f"
 
 [clocks]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/clocks"
-sha256 = "0f7af69dda8321f5598b815cf1c88bd2fd42bf0bd3e08791b50a6a9bb121e8da"
-sha512 = "39897bc80e36f830fc1578081b0e40dfdb247b7cafe6bde906cdb1fe8a2dec04d5c9e3cd81af7eeb17a60f59342dd3fd7fe1d94dd77eeb0a9ed8e5c5ae553adb"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/clocks"
+sha256 = "e71c8bee1efd51c512d1acf466c86e021054241df577f3bb5247b58898f2cfe4"
+sha512 = "439dccb2d2d7b4b88aefd14fc1355d55ad35763bef77e4e32189023079062993cea2e8c3604cc887d7f2805640d91ee0549e2a376a18eb740771d7e1176da835"
 
 [filesystem]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/filesystem"
-sha256 = "f54e5954175085da250a51ad83896f252717000305136679714ed428930274b6"
-sha512 = "22d0eecb369aa7250961dd928846a7b954c72d11cc9facd56d748069a3d15fccb1455b125ed2259ad53225ef64b22169e002fa7ce83aa06eeb6c732026f0ba23"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/filesystem"
+sha256 = "5aa21c257585bd6e16da743615aad6529353121c6c31d27c9fbe473db2a6dfb9"
+sha512 = "b6287e3b61b72406b185878988a9dc581b22e97a2ef37b65d59cbcd69a24608df7729b934c6975b4530e986654b6023c1b62b766240e42e3788b41ba296d6af3"
 
 [http]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/http"
-sha256 = "9d1803a398374756b7e2fcd40af94a8dbc2f04570417030b1bb8acc6a68a951e"
-sha512 = "b86cc7a99832dc5ce0f2a981e83feb09f7a03ee8b487851d946b5bad241322bf8ce26b961cad5ca713a18d0d0d07adfc2d097bcdda193881451ff972b02f61ef"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/http"
+sha256 = "556b82b15900782cbd3d9d2f4772351e602e7e196cc381aef5ce5de1a93c79ae"
+sha512 = "5d5256497be335ea4e7a74376743fc5baecb482702fbc8882532e90430b6e18de088056589827dfc256607c3a2c10b8403b7d6a37fb3ab12e641135a69ae56ce"
 
 [logging]
 url = "https://github.com/WebAssembly/wasi-logging/archive/d31c41d0d9eed81aabe02333d0025d42acf3fb75.tar.gz"
@@ -28,13 +28,13 @@ sha256 = "ad81d8b7f7a8ceb729cf551f1d24586f0de9560a43eea57a9bb031d2175804e1"
 sha512 = "1687ad9a02ab3e689443e67d1a0605f58fc5dea828d2e4d2c7825c6002714fac9bd4289b1a68b61a37dcca6c3b421f4c8ed4b1e6cc29f6460e0913cf1bf11c04"
 
 [random]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/random"
-sha256 = "ddb14711fe80f9b0fd288e679f0b866efc0679f01310db7c3dcf37f0f8f1ac7b"
-sha512 = "178bad3e515ba59fb9e2cb143435260f4a34a8f7d03ab9fdaead9a5cdbfdc8285dbe119bf13636fbe7943079eb20d5e5a5990b3b65229c83b0c00959edb40fce"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/random"
+sha256 = "34b39a4e9f887366b7ae62bc2da5d4c85783a7e51796190a1274f304d12423ee"
+sha512 = "d06e39c78834414805a957dff4220aa7c88d3a4ac94838aa68783903825d106de391c2475b8be0363c93f07cabea6dde0d94b338e3db2aae1f36822d1da65025"
 
 [sockets]
-url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz"
-prefix = "wasi-wit-0.3.0/sockets"
-sha256 = "c651af5c394b16fc26d99ce6c102dd088e3e9425ce6e6b7bbcc95c5404e244a9"
-sha512 = "26b0e5a3a0a67858dcd6b2aa49855fb6009fe9a28ed770ca38fe56c20ca75c144c484db35ce8ad11ae61d23beb8cee24d2f9f75978c998bd08b37e030f240d0a"
+url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz"
+prefix = "wasi-wit-0.3.3/sockets"
+sha256 = "36eeee5421b4490491469fff982d20be73c29fb99af3ac53224d6ed031d7a9f5"
+sha512 = "34686383da80990f837d103d9858f72e2cfae3b0d560498d89cb3d1f39ab18ece9d7c4ce36bd1f7b1b4e732aab648af87a04d5c83149dfbf7ff106783f972f5c"

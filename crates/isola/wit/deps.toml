@@ -1,7 +1,7 @@
-http = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/http" }
-clocks = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/clocks" }
-filesystem = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/filesystem" }
-sockets = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/sockets" }
-random = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/random" }
-cli = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.0/wasi-wit-0.3.0.tar.gz", prefix = "wasi-wit-0.3.0/cli" }
+http = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/http" }
+clocks = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/clocks" }
+filesystem = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/filesystem" }
+sockets = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/sockets" }
+random = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/random" }
+cli = { url = "https://github.com/WebAssembly/WASI/releases/download/v0.3.3/wasi-wit-0.3.3.tar.gz", prefix = "wasi-wit-0.3.3/cli" }
 logging = "https://github.com/WebAssembly/wasi-logging/archive/d31c41d0d9eed81aabe02333d0025d42acf3fb75.tar.gz"
