@@ -39,7 +39,7 @@ target-version = "py311"
 select = ["ALL"]
 ignore = [
   "missing-trailing-comma", "assert", "CPY",
-  "D10", "incorrect-blank-line-before-class", "missing-blank-line-after-summary", "multi-line-summary-second-line",
+  "D10", "incorrect-blank-line-before-class-docstring", "incorrect-blank-line-after-docstring-summary", "multiline-docstring-summary-on-first-line",
   "FIX", "missing-todo-author", "missing-todo-link",
   "PLR09", "magic-value-comparison", "complex-structure",
   "too-many-statements-in-try-clause",

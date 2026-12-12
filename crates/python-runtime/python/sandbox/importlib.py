@@ -128,7 +128,7 @@ class HttpImporter(
         fullname: str = module.__name__
         sys.modules[fullname] = module
         try:
-            exec(self.modules[fullname].content, module.__dict__)  # ruff:ignore[exec-builtin]
+            exec(self.modules[fullname].content, module.__dict__)  # ruff:ignore[exec]
         except Exception:
             del sys.modules[fullname]
             raise
