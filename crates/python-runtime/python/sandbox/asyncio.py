@@ -262,7 +262,7 @@ class PollLoop(asyncio.AbstractEventLoop):
         if not waker.cancelled():
             try:
                 waker.set_result(pollable.get())
-            except Exception as exc:  # ruff:ignore[blind-except]
+            except Exception as exc:  # ruff:ignore[catch-exception-or-base-exception]
                 waker.set_exception(exc)
         # Release regardless of cancellation so the host-side call slot is
         # always reclaimed.
