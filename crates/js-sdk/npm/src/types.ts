@@ -56,10 +56,7 @@ export interface HttpResponse {
 }
 
 export type HttpResponseBody =
-  | Buffer
-  | AsyncIterable<Uint8Array>
-  | ReadableStream<Uint8Array>
-  | null;
+  Buffer | AsyncIterable<Uint8Array> | ReadableStream<Uint8Array> | null;
 
 export type HttpHandler = (req: HttpRequest) => Promise<HttpResponse>;
 export type HttpHandlerConfig = HttpHandler | true;
@@ -95,12 +92,7 @@ export interface LogEvent {
 }
 
 export type Event =
-  | ResultEvent
-  | EndEvent
-  | StdoutEvent
-  | StderrEvent
-  | ErrorEvent
-  | LogEvent;
+  ResultEvent | EndEvent | StdoutEvent | StderrEvent | ErrorEvent | LogEvent;
 
 export class Arg {
   constructor(
