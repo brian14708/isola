@@ -54,7 +54,7 @@ stdenv.mkDerivation {
     cross_prefix = wasi_sysroot / 'usr' / 'local'
     wasi_target = 'wasm32-wasip2'
     wasi_args = ['--sysroot=' + wasi_sysroot, '--target=' + wasi_target, '-D__EMSCRIPTEN__=1', '-DNPY_NO_SIGNAL']
-    wasi_link_args = ['-L${python}/lib', '-L$PWD', '-lpython3.15']
+    wasi_link_args = ['--target=' + wasi_target, '--sysroot=' + wasi_sysroot, '-L${python}/lib', '-L$PWD', '-lpython3.15']
 
     [binaries]
     c = [wasi_sdk_path + '/bin/clang', '-I${python}/include/python3.15']

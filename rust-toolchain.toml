@@ -1,5 +1,5 @@
 [toolchain]
-channel = "nightly-2026-11-21"
+channel = "nightly-2026-12-24"
 targets = ["wasm32-wasip2"]
 components = ["rust-src"]
 profile = "default"
