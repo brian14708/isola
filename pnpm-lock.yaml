@@ -10,7 +10,7 @@ importers:
     dependencies:
       cbor-x:
         specifier: ^1.6.6
-        version: 1.6.9
+        version: 1.6.10
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5.12
@@ -976,8 +976,8 @@ packages:
     resolution: {integrity: sha512-zTOCEYwiQDChj5DV/sUqccv3jhdZqbhymztwcrW2LncIG2fPPkb1ceK5rmr0bdtxzJCXoWzZ95shA+uaSH8cKw==}
     hasBin: true
 
-  cbor-x@1.6.9:
-    resolution: {integrity: sha512-TCT9XHLb4iPGQ99fpQjcTRncbus6cXHvSD/RY+bPrDACBCJKiQLmAM6r7/BgQcI5i+8h4gwp4vjfb6S6T8bPGw==}
+  cbor-x@1.6.10:
+    resolution: {integrity: sha512-ID+LgTdq2P8K51SrbWLqQgimmzjc8/zw0shJa8a9he4cEJ1cttLMi51VEcgF8+KeOf/dfIt7O50FWyVg0RTOdw==}
 
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
@@ -2002,7 +2002,7 @@ snapshots:
       '@cbor-extract/cbor-extract-win32-x64': 2.2.3
     optional: true
 
-  cbor-x@1.6.9:
+  cbor-x@1.6.10:
     optionalDependencies:
       cbor-extract: 2.2.3
 
