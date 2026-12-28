@@ -135,7 +135,7 @@ pub struct TraceOutputStream {
     level: LogLevel,
     context: LogContext<'static>,
     target_store: Arc<Mutex<Option<OutputTarget>>>,
-    buffer: SmallVec<[u8; MAX_BUFFER + MAX_UTF8_BYTES]>,
+    buffer: SmallVec<u8, { MAX_BUFFER + MAX_UTF8_BYTES }>,
     in_flight: Option<wasmtime_wasi::runtime::AbortOnDropJoinHandle<wasmtime::Result<()>>>,
     last_error: Option<wasmtime::Error>,
 }
@@ -219,7 +219,7 @@ impl Pollable for TraceOutputStream {
 
 /// Replace invalid sequences, retaining only an actually incomplete trailing
 /// sequence so a character split across writes can be reassembled.
-fn decode_utf8(buf: &[u8]) -> (Cow<'_, str>, SmallVec<[u8; MAX_UTF8_BYTES]>) {
+fn decode_utf8(buf: &[u8]) -> (Cow<'_, str>, SmallVec<u8, MAX_UTF8_BYTES>) {
     let mut offset = 0;
     while let Err(error) = std::str::from_utf8(&buf[offset..]) {
         offset += error.valid_up_to();
@@ -228,11 +228,11 @@ fn decode_utf8(buf: &[u8]) -> (Cow<'_, str>, SmallVec<[u8; MAX_UTF8_BYTES]>) {
         } else {
             return (
                 String::from_utf8_lossy(&buf[..offset]),
-                SmallVec::from_slice(&buf[offset..]),
+                SmallVec::from(&buf[offset..]),
             );
         }
     }
-    (String::from_utf8_lossy(buf), SmallVec::new_const())
+    (String::from_utf8_lossy(buf), SmallVec::new())
 }
 
 impl OutputStream for TraceOutputStream {
@@ -440,7 +440,7 @@ mod tests {
     fn flush_with_partial_utf8_retains_tail() {
         let mut s = new_stream();
         // Buffer some valid ASCII + partial multi-byte
-        s.buffer.extend_from_slice(b"hello");
+        s.buffer.extend(b"hello");
         s.buffer.push(0xE2); // first byte of a 3-byte char
         s.flush().unwrap();
         // The partial byte should remain
