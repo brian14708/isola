@@ -34,7 +34,7 @@ parking_lot = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde-transcode = { workspace = true, optional = true }
 serde_json = { workspace = true, optional = true }
-smallvec = { workspace = true, features = ["const_new"] }
+smallvec = { workspace = true }
 tar = { workspace = true }
 tempfile = { workspace = true }
 thiserror = { workspace = true }
