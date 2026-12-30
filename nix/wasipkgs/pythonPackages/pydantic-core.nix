@@ -23,10 +23,6 @@ let
     rustc = rustToolchain;
     cargo = rustToolchain;
   };
-  packageCargoDeps = rustPlatform.fetchCargoVendor {
-    inherit src;
-    hash = "sha256-5L317YTV7/Bc/YJLLzc745oJntiYkcZupdeUxiQwcOU=";
-  };
   mergedCargoDeps = craneLib.vendorMultipleCargoDeps {
     inherit (craneLib.findCargoFiles src) cargoConfigs;
     cargoLockList = [
@@ -41,7 +37,7 @@ stdenv.mkDerivation rec {
   cargoDeps = runCommand "pydantic-core-wasi-deps" { } ''
     mkdir -p "$out/.cargo"
     ln -s ${mergedCargoDeps}/config.toml "$out/.cargo/config.toml"
-    ln -s ${packageCargoDeps}/Cargo.lock "$out/Cargo.lock"
+    ln -s ${src}/Cargo.lock "$out/Cargo.lock"
 
     for dep in ${mergedCargoDeps}/*; do
       name="$(basename "$dep")"

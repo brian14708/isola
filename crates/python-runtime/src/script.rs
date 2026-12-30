@@ -83,6 +83,9 @@ encodings.__path__[:] = [
 
 import sandbox._httpx2
 sandbox._httpx2.install()
+# Drop ZIP handles opened during HTTPX2 version lookup before snapshotting.
+import importlib.metadata
+importlib.metadata.MetadataPathFinder.invalidate_caches()
 ",
                             None,
                             None,
